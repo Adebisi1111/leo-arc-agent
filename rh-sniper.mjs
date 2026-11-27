@@ -34,7 +34,7 @@ async function getNewTokens() {
   const out = [];
   for (const type of ["ERC-721", "ERC-1155"]) {
     try {
-      const r = await fetch(`${EXPLORER}/tokens?type=${type}&page_size=20`);
+      const r = await fetch(`${EXPLORER}/tokens?type=${type}`);
       const j = await r.json();
       for (const t of j.items || []) {
         const a = t.address_hash || t.address;
